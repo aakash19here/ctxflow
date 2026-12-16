@@ -3,6 +3,7 @@ import { createTRPCClient, httpBatchLink } from "@trpc/client";
 import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
 import type { AppRouter } from "@repo/rpc";
 import { toast } from "sonner";
+import { env } from "@/env";
 
 export const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -22,7 +23,7 @@ export const queryClient = new QueryClient({
 const trpcClient = createTRPCClient<AppRouter>({
   links: [
     httpBatchLink({
-      url: `${process.env.NEXT_PUBLIC_SERVER_URL}/trpc`,
+      url: `${env.NEXT_PUBLIC_SERVER_URL}/trpc`,
       fetch(url, options) {
         return fetch(url, {
           ...options,
