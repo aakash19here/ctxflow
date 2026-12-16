@@ -2,7 +2,8 @@ name: ctxflow
 
 services:
   postgres:
-    image: postgres
+    # Postgres 18 with the pgvector extension preinstalled
+    image: pgvector/pgvector:pg18
     container_name: ctxflow-postgres
     environment:
       POSTGRES_DB: ctxflow
@@ -12,6 +13,8 @@ services:
       - "5432:5432"
     volumes:
       - ctxflow_postgres_data:/var/lib/postgresql
+      # Enables the extension on first boot (fresh volume only)
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
