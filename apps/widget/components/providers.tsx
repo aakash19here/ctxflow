@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import posthog from "posthog-js";
 import { PostHogProvider as PHProvider } from "posthog-js/react";
-import { authClient } from "@repo/auth/src/client";
+import { authClient } from "@repo/auth/client";
 import { DataStreamProvider } from "./data-stream-provider";
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {

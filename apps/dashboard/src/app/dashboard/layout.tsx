@@ -1,17 +1,17 @@
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@repo/ui/components/sidebar";
-import { auth } from "@repo/auth";
+import { getSession } from "@repo/auth/session";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import React, { cache } from "react";
 
-const getSession = cache(async () => {
-  return auth.api.getSession({ headers: await headers() });
+const getCachedSession = cache(async () => {
+  return getSession(await headers());
 });
 
 async function AuthGuard({ children }: { children: React.ReactNode }) {
-  const session = await getSession();
+  const session = await getCachedSession();
 
   if (!session) {
     redirect("/login");

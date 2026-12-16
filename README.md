@@ -49,7 +49,7 @@ WhatsApp session state, and Upstash Vector for retrieval.
 
 | Package | Path | Purpose |
 | --- | --- | --- |
-| `@repo/auth` | `packages/auth` | Better Auth setup, auth client exports, and email-based auth helpers. |
+| `@repo/auth` | `packages/auth` | Better Auth setup (mounted only by `apps/server`), plus the auth client and `getSession` helper the other apps use to talk to it. |
 | `@repo/db` | `packages/db` | Drizzle schema, PostgreSQL client, and database migration scripts. |
 | `@repo/rpc` | `packages/rpc` | tRPC routers for source management and analytics. Also owns Firecrawl, document parsing, and vector-store helpers. |
 | `@repo/ui` | `packages/ui` | Shared UI components, Tailwind globals, hooks, and AI chat UI primitives. |

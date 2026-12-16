@@ -1,4 +1,4 @@
-import { auth } from "@repo/auth/src";
+import { getSession } from "@repo/auth/session";
 import Chat from "@/components/chat";
 import {
   getChatById,
@@ -16,7 +16,7 @@ export default async function ChatPage() {
 
   let initialMessages: ChatMessage[] = [];
 
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession(await headers());
 
   if (!session || !session.user.id) {
     redirect("/login");

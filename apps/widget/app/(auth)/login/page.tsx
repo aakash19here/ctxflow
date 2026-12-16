@@ -1,11 +1,11 @@
 import { Landmark } from "lucide-react";
 import OtpAuth from "@/components/auth/otp";
-import { auth } from "@repo/auth/src";
+import { getSession } from "@repo/auth/session";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 export default async function LoginPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession(await headers());
 
   if (session) {
     redirect("/chat");

@@ -1,4 +1,3 @@
-import "dotenv/config";
 import {
   magicLinkClient,
   emailOTPClient,
@@ -9,7 +8,7 @@ import { createAuthClient } from "better-auth/react";
 
 export const authClient = createAuthClient({
   plugins: [magicLinkClient(), emailOTPClient(), adminClient()],
-  baseURL: process.env.NEXT_PUBLIC_AUTH_URL,
+  baseURL: process.env.NEXT_PUBLIC_SERVER_URL,
   fetchOptions: {
     credentials: "include",
   },

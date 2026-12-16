@@ -1,4 +1,4 @@
-import { auth } from "@repo/auth";
+import { getSession } from "@repo/auth/session";
 import { rateLimiters } from "@repo/ratelimit";
 import {
   convertToModelMessages,
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
       message: ChatMessage;
     } = requestBody;
 
-    const session = await auth.api.getSession({ headers: await headers() });
+    const session = await getSession(await headers());
 
     if (!session || !session?.user.id) {
       throw new ChatSDKError("unauthorized:chat");
@@ -175,7 +175,7 @@ export async function DELETE(request: NextRequest) {
       throw new ChatSDKError("bad_request:api");
     }
 
-    const session = await auth.api.getSession({ headers: await headers() });
+    const session = await getSession(await headers());
 
     if (!session?.user) {
       throw new ChatSDKError("unauthorized:chat");

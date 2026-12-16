@@ -1,15 +1,15 @@
-import { auth } from "@repo/auth";
+import { getSession } from "@repo/auth/session";
 import { cn } from "@repo/ui/lib/utils";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 
-const getSession = cache(async () => {
-  return await auth.api.getSession({ headers: await headers() });
+const getCachedSession = cache(async () => {
+  return await getSession(await headers());
 });
 
 async function AuthGuard({ children }: { children: React.ReactNode }) {
-  const session = await getSession();
+  const session = await getCachedSession();
 
   if (!session || !session.user) {
     redirect("/login");

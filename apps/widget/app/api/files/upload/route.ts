@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { put } from "@vercel/blob";
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@repo/auth/src";
+import { getSession } from "@repo/auth/session";
 import { headers } from "next/headers";
 
 const FileSchema = z.object({
@@ -21,7 +21,7 @@ const FileSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession(await headers());
 
   if (!session || !session.user.id) {
     return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429 });

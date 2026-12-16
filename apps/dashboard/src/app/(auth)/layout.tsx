@@ -1,4 +1,4 @@
-import { auth } from "@repo/auth";
+import { getSession } from "@repo/auth/session";
 import { Loader2 } from "lucide-react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -9,7 +9,7 @@ export default async function AuthLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession(await headers());
 
   if (session) {
     redirect("/dashboard");

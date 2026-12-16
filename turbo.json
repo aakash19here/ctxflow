@@ -8,9 +8,7 @@
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"],
       "env": [
         "CORS_ORIGIN",
-        "BETTER_AUTH_SECRET",
         "BETTER_AUTH_URL",
-        "NEXT_PUBLIC_AUTH_URL",
         "NEXT_PUBLIC_SERVER_URL",
         "DATABASE_URL",
         "REDIS_URL",
