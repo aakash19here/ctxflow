@@ -24,7 +24,12 @@
         "FROM_EMAIL",
         "EXA_API_KEY",
         "VOYAGE_API_KEY",
-        "LLM_MODEL"
+        "LLM_MODEL",
+        "BETTER_AUTH_SECRET",
+        "AUTH_COOKIE_DOMAIN",
+        "AUTH_EMAIL_FROM",
+        "DATABUDDY_WEBSITE_ID",
+        "SKIP_ENV_VALIDATION"
       ]
     },
     "lint": {
