@@ -9,14 +9,14 @@ widget, full chat app, API server, and WhatsApp bot.
 
 The project is built as a pnpm/Turborepo monorepo with Next.js apps, a Hono API,
 tRPC routers, Drizzle/PostgreSQL persistence, Redis-backed rate limiting and
-WhatsApp session state, and Upstash Vector for retrieval.
+WhatsApp session state, and pgvector (with Voyage AI embeddings) for retrieval.
 
 ## What Is Included
 
 - **Context/source manager**: add, list, and delete knowledge sources from the
   dashboard.
 - **Website ingestion**: scrape website content with Firecrawl, split it into
-  chunks, and upsert it into the vector index.
+  chunks, embed it, and upsert it into the pgvector index.
 - **Document ingestion**: upload PDF, DOC, and DOCX files, parse them, chunk
   them, and store their embeddings/searchable content.
 - **RAG middleware**: rewrites user questions into standalone retrieval queries,
@@ -63,7 +63,7 @@ WhatsApp session state, and Upstash Vector for retrieval.
 - **Web apps**: Next.js 15, React 19, Tailwind CSS, shadcn/ui, Radix UI
 - **API**: Hono, tRPC, Zod
 - **AI**: Vercel AI SDK, OpenAI, Groq, Anthropic, Voyage AI
-- **RAG**: Firecrawl, LangChain text splitters/loaders, Upstash Vector
+- **RAG**: Firecrawl, LangChain text splitters/loaders, pgvector, Voyage AI embeddings (`voyage-3-large`)
 - **Storage**: PostgreSQL, Drizzle ORM, Redis, Vercel Blob
 - **Auth/email**: Better Auth, Resend, React Email
 - **Analytics/observability**: PostHog, Databuddy, Sentry, Pino
@@ -111,9 +111,9 @@ cp apps/server/.env.example apps/server/.env
 cp apps/web/.env.example apps/web/.env
 ```
 
-At minimum, configure PostgreSQL, Better Auth, model provider keys, Redis,
-Upstash Vector, and any integrations you plan to use. The local Docker setup
-starts PostgreSQL on `5432`, Redis on `6379`, a serverless Redis HTTP bridge on
+At minimum, configure PostgreSQL, Better Auth, model provider keys (including
+`VOYAGE_API_KEY` for embeddings and reranking), Redis, and any integrations you
+plan to use. The local Docker setup starts PostgreSQL with pgvector on `5432`, Redis on `6379`, a serverless Redis HTTP bridge on
 `8079`, and RedisInsight on `5540`.
 
 Push or run database migrations:
@@ -121,6 +121,10 @@ Push or run database migrations:
 ```bash
 pnpm db:push
 ```
+
+The `embedding` table needs the `vector` extension. The Docker setup enables it
+on a fresh volume and `pnpm db:migrate` creates it; if you use `db:push` against
+an existing database, run `CREATE EXTENSION IF NOT EXISTS vector;` once first.
 
 Run the monorepo in development:
 
