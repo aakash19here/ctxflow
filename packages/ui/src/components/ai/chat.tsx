@@ -17,13 +17,14 @@ import { Landmark } from "lucide-react";
 import { FormEventHandler, useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
+import { env } from "@repo/env/web";
 import { Button } from "../button";
 
 const Chat = () => {
   const [text, setText] = useState<string>("");
   const { messages, status, sendMessage, error, regenerate } = useChat({
     transport: new DefaultChatTransport({
-      api: process.env.NEXT_PUBLIC_CHAT_API_URL ?? "/api/chat",
+      api: env.NEXT_PUBLIC_CHAT_API_URL,
     }),
   });
 

@@ -1,3 +1,4 @@
+import { env } from "@repo/env/rpc";
 import {
   chat,
   count,
@@ -84,7 +85,7 @@ const backUpData = [
 
 export const analyticsRouter = createTRPCRouter({
   getCountries: privateProcedure.query(async () => {
-    const params = buildParams(process.env.DATABUDDY_WEBSITE_ID ?? "", {
+    const params = buildParams(env.DATABUDDY_WEBSITE_ID ?? "", {
       start_date: "2025-06-18",
       end_date: "2025-09-25",
     });

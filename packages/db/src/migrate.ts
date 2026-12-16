@@ -5,10 +5,6 @@ import { db } from "./client";
 config();
 
 const runMigrate = async () => {
-  if (!process.env.DATABASE_URL) {
-    throw new Error("DATABASE_URL is not defined");
-  }
-
   console.log("⏳ Running migrations...");
 
   const start = Date.now();

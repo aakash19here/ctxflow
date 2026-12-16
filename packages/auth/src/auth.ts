@@ -8,16 +8,14 @@ import { Resend } from "resend";
 import { CtxFlowVerifyIdentityEmail, MagicLinkEmail } from "@repo/email";
 import { randomUUID } from "crypto";
 import { getRateLimitIdentifier, rateLimiters } from "@repo/ratelimit";
+import { env } from "@repo/env/auth";
 
 function isProduction() {
-  return process.env.NODE_ENV === "production";
+  return env.NODE_ENV === "production";
 }
 
 export const allowedOrigins = [
-  ...(process.env.CORS_ORIGIN ?? "")
-    .split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean),
+  ...env.CORS_ORIGIN,
   ...(isProduction()
     ? []
     : [
@@ -38,7 +36,7 @@ export const auth = betterAuth({
     cookiePrefix: "__Secure-ctxflow.auth",
     crossSubDomainCookies: {
       enabled: isProduction(),
-      domain: process.env.AUTH_COOKIE_DOMAIN ?? ".ctxflow.example.com",
+      domain: env.AUTH_COOKIE_DOMAIN,
     },
     useSecureCookies: isProduction(),
     defaultCookieAttributes: {
@@ -95,9 +93,9 @@ export const auth = betterAuth({
       disableSignUp: true,
       async sendVerificationOTP({ email, otp, type }) {
         if (type === "sign-in") {
-          const resend = new Resend(process.env.RESEND_API_KEY as string);
+          const resend = new Resend(env.RESEND_API_KEY);
           await resend.emails.send({
-            from: process.env.AUTH_EMAIL_FROM ?? "noreply@ctxflow.example.com",
+            from: env.AUTH_EMAIL_FROM,
             to: email,
             subject: "Login to CtxFlow",
             react: CtxFlowVerifyIdentityEmail({ validationCode: otp }),
@@ -119,9 +117,9 @@ export const auth = betterAuth({
           throw new Error("Rate limit exceeded");
         }
 
-        const resend = new Resend(process.env.RESEND_API_KEY as string);
+        const resend = new Resend(env.RESEND_API_KEY);
         await resend.emails.send({
-          from: process.env.AUTH_EMAIL_FROM ?? "noreply@ctxflow.example.com",
+          from: env.AUTH_EMAIL_FROM,
           to: email,
           subject: "Login to CtxFlow",
           react: MagicLinkEmail({ magicLink: url }),
@@ -132,5 +130,6 @@ export const auth = betterAuth({
       },
     }),
   ],
-  baseURL: process.env.BETTER_AUTH_URL,
+  baseURL: env.BETTER_AUTH_URL,
+  secret: env.BETTER_AUTH_SECRET,
 });
