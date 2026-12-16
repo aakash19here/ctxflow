@@ -1,7 +1,6 @@
 import "dotenv/config";
 
 import { betterAuth } from "better-auth";
-import { APIError } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { db } from "@repo/db";
 import { magicLink, emailOTP, admin } from "better-auth/plugins";
@@ -14,16 +13,27 @@ function isProduction() {
   return process.env.NODE_ENV === "production";
 }
 
+export const allowedOrigins = [
+  ...(process.env.CORS_ORIGIN ?? "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+  ...(isProduction()
+    ? []
+    : [
+        "http://localhost:3001",
+        "http://localhost:3002",
+        "http://localhost:5173",
+        "http://localhost:5501",
+      ]),
+];
+
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "pg",
   }),
   appName: "CtxFlow",
-  trustedOrigins: [
-    process.env.WEB_APP_URL ?? "http://localhost:3001",
-    process.env.WIDGET_APP_URL ?? "http://localhost:3002",
-    process.env.EMBED_APP_URL ?? "http://localhost:5173",
-  ],
+  trustedOrigins: allowedOrigins,
   advanced: {
     cookiePrefix: "__Secure-ctxflow.auth",
     crossSubDomainCookies: {

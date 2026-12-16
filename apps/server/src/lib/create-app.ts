@@ -8,6 +8,7 @@ import type { Context, ErrorHandler } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { INTERNAL_SERVER_ERROR, OK } from "../constants/http-status-codes";
 import * as Sentry from "@sentry/node";
+import { allowedOrigins } from "@repo/auth";
 
 function isTruthy(value: string | undefined) {
   return value === "1" || value === "true";
@@ -64,19 +65,7 @@ export default function createApp() {
     .use(
       "/*",
       cors({
-        origin: [
-          process.env.CORS_ORIGIN ?? "",
-          "https://ctxflow.example.com",
-          ...(process.env.NODE_ENV === "development"
-            ? [
-              "http://localhost:3001",
-              "http://localhost:3002",
-              "http://localhost:5173",
-              "http://localhost:5501",
-              "http://localhost:3002",
-            ]
-            : []),
-        ],
+        origin: allowedOrigins,
         allowMethods: ["GET", "POST", "OPTIONS"],
         allowHeaders: ["Content-Type", "Authorization"],
         credentials: true,
