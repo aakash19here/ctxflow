@@ -13,8 +13,6 @@
         "DATABASE_URL",
         "REDIS_URL",
         "GROQ_API_KEY",
-        "UPSTASH_VECTOR_REST_URL",
-        "UPSTASH_VECTOR_REST_TOKEN",
         "FIRECRAWL_API_KEY",
         "BLOB_READ_WRITE_TOKEN",
         "RESEND_API_KEY",
