@@ -1,4 +1,4 @@
-import { index } from "@repo/rpc";
+import { vectorStore } from "@repo/rpc";
 import { client } from "./voyage";
 import { RerankResponse } from "voyageai/api";
 
@@ -8,18 +8,13 @@ const fallback = {
 
 export const findRelevantContent = async (userQuery: string) => {
   try {
-    const context = await index.query({
-      includeData: true,
-      includeMetadata: true,
-      topK: 5,
-      data: userQuery,
-    });
+    const context = await vectorStore.query(userQuery, { topK: 5 });
 
     if (context.length === 0) {
       return fallback;
     }
 
-    const documents = context.map((doc) => doc.data ?? "");
+    const documents = context.map((doc) => doc.content);
 
     const results = await client.rerank({
       documents,

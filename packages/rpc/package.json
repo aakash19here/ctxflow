@@ -23,12 +23,12 @@
     "@trpc/server": "^11.4.2",
     "@upstash/ratelimit": "^2.0.6",
     "@upstash/redis": "^1.35.3",
-    "@upstash/vector": "^1.2.2",
     "axios": "^1.12.2",
     "dotenv": "^17.2.1",
     "drizzle-zod": "^0.8.3",
     "mammoth": "^1.10.0",
     "pdf-parse": "^1.1.1",
+    "voyageai": "^0.0.8",
     "word-extractor": "^1.0.4",
     "zod": "catalog:"
   }

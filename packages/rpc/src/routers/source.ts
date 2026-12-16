@@ -9,7 +9,7 @@ import {
   serializedFileSchema,
   sourceSchema,
 } from "../lib/validators/source";
-import { index } from "../lib/vectorStore";
+import { vectorStore } from "../lib/vectorStore";
 import { createTRPCRouter, privateProcedure } from "../trpc";
 import { getFileType, getLoader } from "../lib/utils";
 
@@ -25,9 +25,7 @@ export const sourceRouter = createTRPCRouter({
       try {
         await Promise.all([
           ctx.db.delete(source).where(eq(source.id, input.id)),
-          index.delete({
-            prefix: `${input.name}_`,
-          }),
+          vectorStore.deleteBySource(input.name),
         ]);
       } catch (error) {
         throw new TRPCError({
@@ -77,18 +75,26 @@ export const sourceRouter = createTRPCRouter({
 
       const formattedDocs = docs.map((doc, id) => ({
         id: `${response.name}_${id}`,
-        text: doc.pageContent,
+        content: doc.pageContent,
         metadata: {
           ...doc.metadata,
           url: response.url,
         },
       }));
 
-      for (const doc of formattedDocs) {
-        await index.upsert({
-          id: doc.id,
-          data: doc.text,
-          metadata: doc.metadata,
+      try {
+        await vectorStore.upsert(response.name, formattedDocs);
+      } catch (error) {
+        await ctx.db
+          .update(source)
+          .set({
+            status: "failed",
+          })
+          .where(eq(source.id, response.id));
+
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Failed to embed source",
         });
       }
 
@@ -158,19 +164,13 @@ export const sourceRouter = createTRPCRouter({
         },
       }));
 
-      for (const doc of formattedChunks) {
-        try {
-          await index.upsert({
-            id: doc.id,
-            data: doc.content,
-            metadata: doc.metadata,
-          });
-        } catch (e) {
-          throw new TRPCError({
-            code: "INTERNAL_SERVER_ERROR",
-            message: "Error while ingesting",
-          });
-        }
+      try {
+        await vectorStore.upsert(input.name, formattedChunks);
+      } catch (e) {
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Error while ingesting",
+        });
       }
 
       await db.insert(source).values({

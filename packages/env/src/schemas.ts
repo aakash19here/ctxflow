@@ -33,8 +33,7 @@ export const auth = {
 
 export const rpc = {
   FIRECRAWL_API_KEY: z.string().min(1),
-  UPSTASH_VECTOR_REST_URL: z.url(),
-  UPSTASH_VECTOR_REST_TOKEN: z.string().min(1),
+  VOYAGE_API_KEY: z.string().min(1),
   DATABUDDY_WEBSITE_ID: z.string().optional(),
 };
 

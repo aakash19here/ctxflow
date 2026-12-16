@@ -19,7 +19,6 @@ export const env = createEnv({
     OPENAI_API_KEY: z.string().min(1),
     GROQ_API_KEY: z.string().min(1),
     EXA_API_KEY: z.string().min(1),
-    VOYAGE_API_KEY: z.string().min(1),
     LLM_MODEL: z.enum(["openai", "groq"]).default("openai"),
     BLOB_READ_WRITE_TOKEN: z.string().min(1).optional(),
   },

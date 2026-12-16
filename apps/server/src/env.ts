@@ -16,7 +16,6 @@ export const env = createEnv({
     LOG_LEVEL: z
       .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
       .optional(),
-    VOYAGE_API_KEY: z.string().min(1),
     EXA_API_KEY: z.string().min(1),
     GROQ_API_KEY: z.string().min(1).optional(),
     BLOB_READ_WRITE_TOKEN: z.string().min(1).optional(),
