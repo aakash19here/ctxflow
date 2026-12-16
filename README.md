@@ -7,7 +7,7 @@ collect knowledge sources, index them into a vector store, and expose that
 context through multiple assistant surfaces: a dashboard, embeddable chat
 widget, full chat app, API server, and WhatsApp bot.
 
-The project is built as a Bun/Turborepo monorepo with Next.js apps, a Hono API,
+The project is built as a pnpm/Turborepo monorepo with Next.js apps, a Hono API,
 tRPC routers, Drizzle/PostgreSQL persistence, Redis-backed rate limiting and
 WhatsApp session state, and Upstash Vector for retrieval.
 
@@ -59,7 +59,7 @@ WhatsApp session state, and Upstash Vector for retrieval.
 
 ## Core Stack
 
-- **Runtime and workspace**: Bun, Turborepo, TypeScript
+- **Runtime and workspace**: Node.js, pnpm, Turborepo, TypeScript
 - **Web apps**: Next.js 15, React 19, Tailwind CSS, shadcn/ui, Radix UI
 - **API**: Hono, tRPC, Zod
 - **AI**: Vercel AI SDK, OpenAI, Groq, Anthropic, Voyage AI
@@ -95,7 +95,7 @@ ctxflow/
 Install dependencies:
 
 ```bash
-bun install
+pnpm install
 ```
 
 Start local infrastructure:
@@ -119,13 +119,13 @@ starts PostgreSQL on `5432`, Redis on `6379`, a serverless Redis HTTP bridge on
 Push or run database migrations:
 
 ```bash
-bun run db:push
+pnpm db:push
 ```
 
 Run the monorepo in development:
 
 ```bash
-bun run dev
+pnpm dev
 ```
 
 Default local URLs:
@@ -136,16 +136,16 @@ Default local URLs:
 
 ## Available Scripts
 
-- `bun run dev`: start all apps through Turborepo
-- `bun run build`: build all apps/packages
-- `bun run check-types`: run TypeScript checks across the workspace
-- `bun run dev:web`: start only the dashboard app
-- `bun run dev:widget`: start only the widget/chat app
-- `bun run dev:server`: start only the Hono API server
-- `bun run db:push`: push the Drizzle schema to the database
-- `bun run db:generate`: generate Drizzle migrations
-- `bun run db:migrate`: generate and run Drizzle migrations
-- `bun run db:studio`: open Drizzle Studio
+- `pnpm dev`: start all apps through Turborepo
+- `pnpm build`: build all apps/packages
+- `pnpm check-types`: run TypeScript checks across the workspace
+- `pnpm dev:web`: start only the dashboard app
+- `pnpm dev:widget`: start only the widget/chat app
+- `pnpm dev:server`: start only the Hono API server
+- `pnpm db:push`: push the Drizzle schema to the database
+- `pnpm db:generate`: generate Drizzle migrations
+- `pnpm db:migrate`: generate and run Drizzle migrations
+- `pnpm db:studio`: open Drizzle Studio
 
 ## Embedding The Chat Widget
 

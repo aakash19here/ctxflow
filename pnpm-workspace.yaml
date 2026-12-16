@@ -1,0 +1,28 @@
+packages:
+  - apps/*
+  - packages/*
+
+catalog:
+  "@types/node": ^24.7.2
+  "@types/react": ^19.2.2
+  "@types/react-dom": ^19.2.2
+  drizzle-orm: ^0.44.6
+  react: ^19.2.0
+  react-dom: ^19.2.0
+  typescript: ^5.8.3
+  zod: ^4.1.12
+
+publicHoistPattern:
+  - "*pg*"
+  - "*shiki*"
+  - "*@shikijs/transformers*"
+  - "*import-in-the-middle*"
+  - "*require-in-the-middle*"
+
+allowBuilds:
+  "@sentry/cli": true
+  better-sqlite3: false
+  core-js: false
+  esbuild: true
+  protobufjs: false
+  sharp: true

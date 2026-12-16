@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "shadcn:add": "bun add shadcn@latest add"
+    "shadcn:add": "pnpm dlx shadcn@latest add"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.37",
