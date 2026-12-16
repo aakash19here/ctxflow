@@ -1,8 +1,9 @@
 import { index, QueryResult } from "@repo/rpc";
 import { VoyageAIClient } from "voyageai";
+import { env } from "../env";
 
 export const client = new VoyageAIClient({
-  apiKey: process.env.VOYAGE_API_KEY,
+  apiKey: env.VOYAGE_API_KEY,
 });
 
 export const findRelevantContent = async (userQuery: string) => {

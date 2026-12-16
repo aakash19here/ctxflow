@@ -1,10 +1,10 @@
 import "./lib/instrument";
 
+import { env } from "./env";
 import { serve } from "@hono/node-server";
 import { trpcServer } from "@hono/trpc-server";
 import { auth } from "@repo/auth";
 import { appRouter, createTRPCContext } from "@repo/rpc";
-import "dotenv/config";
 import createApp from "./lib/create-app";
 import { health } from "./routes/health";
 import { upload } from "./routes/upload";
@@ -34,7 +34,7 @@ app.get("/", (c) => {
 serve(
   {
     fetch: app.fetch,
-    port: Number(process.env.PORT ?? 3000),
+    port: env.PORT,
   },
   (info) => {
     console.log(`Server is running on http://localhost:${info.port}`);

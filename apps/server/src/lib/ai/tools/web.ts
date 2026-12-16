@@ -1,8 +1,9 @@
 import { tool, UIMessageStreamWriter } from "ai";
 import Exa from "exa-js";
 import { z } from "zod";
+import { env } from "../../../env";
 
-const exa = new Exa(process.env.EXA_API_KEY || "");
+const exa = new Exa(env.EXA_API_KEY);
 
 export const webSearchTool = tool({
   description: `Use this tool ONLY as a fallback when the knowledge base results are insufficient (empty, vague, incomplete, or irrelevant). Searches the web for current information. Only call this AFTER you've tried getInformationTool and found the results unsatisfactory.`,

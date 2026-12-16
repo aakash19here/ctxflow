@@ -9,18 +9,9 @@ import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { INTERNAL_SERVER_ERROR, OK } from "../constants/http-status-codes";
 import * as Sentry from "@sentry/node";
 import { allowedOrigins } from "@repo/auth";
+import { env } from "../env";
 
-function isTruthy(value: string | undefined) {
-  return value === "1" || value === "true";
-}
-
-function shouldLogHttpRequests() {
-  if (isTruthy(process.env.HTTP_LOGS)) {
-    return true;
-  }
-
-  return process.env.NODE_ENV === "production";
-}
+const isProduction = env.NODE_ENV === "production";
 
 const onError: ErrorHandler = (err, c: Context<AppBindings>) => {
   const currentStatus =
@@ -29,9 +20,7 @@ const onError: ErrorHandler = (err, c: Context<AppBindings>) => {
     currentStatus !== OK
       ? (currentStatus as ContentfulStatusCode)
       : INTERNAL_SERVER_ERROR;
-  const env = process.env?.NODE_ENV;
-
-  if (env === "production") {
+  if (isProduction) {
     Sentry.captureException(err);
   }
 
@@ -39,7 +28,7 @@ const onError: ErrorHandler = (err, c: Context<AppBindings>) => {
     {
       message: err.message,
 
-      stack: env === "production" ? undefined : err.stack,
+      stack: isProduction ? undefined : err.stack,
     },
     statusCode
   );
@@ -57,7 +46,7 @@ export default function createApp() {
     .use(requestId())
     .use(serveEmojiFavicon("📝"));
 
-  if (shouldLogHttpRequests()) {
+  if (env.HTTP_LOGS || isProduction) {
     app.use(logger());
   }
 

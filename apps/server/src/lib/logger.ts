@@ -2,17 +2,16 @@ import pretty from "pino-pretty";
 
 import { pinoLogger } from "hono-pino";
 import pino from "pino";
+import { env } from "../env";
 
 export function logger() {
-  const isProduction = process.env.NODE_ENV === "production";
+  const isProduction = env.NODE_ENV === "production";
   const shouldPrettyPrint = !isProduction && process.stdout.isTTY;
 
   return pinoLogger({
     pino: pino(
       {
-        level:
-          process.env.LOG_LEVEL ??
-          (isProduction ? "info" : "debug"),
+        level: env.LOG_LEVEL ?? (isProduction ? "info" : "debug"),
         timestamp: pino.stdTimeFunctions.unixTime,
         redact: {
           paths: ["req.headers", "res.headers"],
