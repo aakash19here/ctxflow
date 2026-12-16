@@ -18,7 +18,7 @@ import { getModel } from "@/lib/ai/llm";
 import { ragMiddleware } from "@/lib/ai/middleware";
 import { flushLangfuse } from "@/lib/langfuse";
 import { propagateAttributes } from "@langfuse/tracing";
-import { webSearchTool } from "@/lib/ai/tools";
+import { getInformationTool, webSearchTool } from "@/lib/ai/tools";
 import { markdownJoinerTransform } from "@/lib/parser";
 import { phClient } from "@/lib/posthog";
 import {
@@ -137,6 +137,7 @@ export async function POST(request: NextRequest) {
             },
           },
           tools: {
+            getInformationTool,
             webSearchTool,
           },
           onFinish: async () => {
