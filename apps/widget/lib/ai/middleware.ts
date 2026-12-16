@@ -28,6 +28,7 @@ export const ragMiddleware: LanguageModelMiddleware = {
       system:
         "classify the user message as a question, statement, or other. return statement for casual questions like how are you, what is your name, etc.",
       prompt: lastUserMessageContent,
+      telemetry: { functionId: "rag-classify-message" },
     });
     
     if (classification !== "question") {
@@ -45,6 +46,7 @@ export const ragMiddleware: LanguageModelMiddleware = {
 
             Rephrase the latest message into a clear, standalone question or statement for searching similar content. Incorporate key details from the history if needed. Keep it short (under 30 words), natural, and human-sounding. Do not add extra explanations.
       `,
+      telemetry: { functionId: "rag-rewrite-query" },
     });
 
     const relavantChunks = await findRelevantContent(rePromptedText);

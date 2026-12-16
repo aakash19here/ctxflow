@@ -11,10 +11,13 @@ import {
 } from "ai";
 import { regularPromptWithWebSearch } from "@/lib/ai/prompts";
 import { ChatSDKError } from "@/lib/errors";
+import { env } from "@/env";
 
 import * as Sentry from "@sentry/nextjs";
 import { getModel } from "@/lib/ai/llm";
 import { ragMiddleware } from "@/lib/ai/middleware";
+import { flushLangfuse } from "@/lib/langfuse";
+import { propagateAttributes } from "@langfuse/tracing";
 import { webSearchTool } from "@/lib/ai/tools";
 import { markdownJoinerTransform } from "@/lib/parser";
 import { phClient } from "@/lib/posthog";
@@ -29,7 +32,7 @@ import { PostRequestBody, postRequestBodySchema } from "@/lib/schema";
 import { ChatMessage } from "@/lib/types";
 import { convertToUIMessages, generateUUID } from "@/lib/utils";
 import { headers } from "next/headers";
-import { NextRequest } from "next/server";
+import { after, NextRequest } from "next/server";
 
 export async function POST(request: NextRequest) {
   let requestBody: PostRequestBody;
@@ -104,8 +107,18 @@ export async function POST(request: NextRequest) {
 
     const stream = createUIMessageStream<ChatMessage>({
       execute: ({ writer: dataStream }) => {
-        const result = streamText({
+        // Groups every model call, retrieval and tool execution of this turn
+        // into one Langfuse trace, tied to the user and the chat.
+        const result = propagateAttributes(
+          {
+            traceName: "chat",
+            userId: session.user.id,
+            sessionId: id,
+            tags: ["widget", env.LLM_MODEL],
+          },
+          () => streamText({
           model: customModel,
+          telemetry: { functionId: "chat" },
           messages: modelMessages,
           maxRetries: 10,
           onAbort: ({ steps }) => {
@@ -129,7 +142,7 @@ export async function POST(request: NextRequest) {
           onFinish: async () => {
             await phClient.shutdown();
           },
-        });
+        }));
 
         result.consumeStream();
 
@@ -153,6 +166,10 @@ export async function POST(request: NextRequest) {
         return "Oops, an error occurred!";
       },
     });
+
+    // Runs once the stream has been fully sent; serverless would otherwise
+    // freeze before the buffered spans are exported.
+    after(flushLangfuse);
 
     return new Response(stream.pipeThrough(new JsonToSseTransformStream()));
   } catch (error) {
