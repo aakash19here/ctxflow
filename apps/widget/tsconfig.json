@@ -4,7 +4,6 @@
     //i've removed the baseUrl because it was causing issues with the paths
     "paths": {
       "@/*": ["./*"],
-      "@repo/*": ["../../packages/*"],
       "@repo/ui/*": ["../../packages/ui/src/*"],
       "react": ["./node_modules/@types/react"]
     }

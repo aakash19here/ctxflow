@@ -1,3 +1,4 @@
+import { env } from "@/env";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
@@ -18,14 +19,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "file is required" }, { status: 400 });
     }
 
-    const apiKey = process.env.GROQ_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: "Missing GROQ_API_KEY" },
-        { status: 500 }
-      );
-    }
-
     const groqUrl = "https://api.groq.com/openai/v1/audio/transcriptions";
 
     const upstreamForm = new FormData();
@@ -36,7 +29,7 @@ export async function POST(req: NextRequest) {
     const groqRes = await fetch(groqUrl, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${apiKey}`,
+        Authorization: `Bearer ${env.GROQ_API_KEY}`,
       },
       body: upstreamForm,
     });

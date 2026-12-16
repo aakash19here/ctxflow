@@ -1,8 +1,16 @@
 import { NextResponse } from "next/server";
+import { env } from "@/env";
 
 export async function GET() {
   try {
-    const response = await fetch(process.env.NEXT_PUBLIC_API_URL ?? "");
+    if (!env.NEXT_PUBLIC_API_URL) {
+      return NextResponse.json(
+        { error: "NEXT_PUBLIC_API_URL is not set" },
+        { status: 500 }
+      );
+    }
+
+    const response = await fetch(env.NEXT_PUBLIC_API_URL);
 
     const data = await response.json();
 

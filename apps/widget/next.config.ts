@@ -1,8 +1,9 @@
 import {withSentryConfig} from "@sentry/nextjs";
 import type { NextConfig } from "next";
+import "./env";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@repo/ui"],
+  transpilePackages: ["@repo/ui", "@repo/env"],
   serverExternalPackages: ["@shikijs/transformers", "shiki"],
   async headers() {
     return [

@@ -5,15 +5,15 @@ import posthog from "posthog-js";
 import { PostHogProvider as PHProvider } from "posthog-js/react";
 import { authClient } from "@repo/auth/client";
 import { DataStreamProvider } from "./data-stream-provider";
+import { env } from "@/env";
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
   const session = authClient.useSession();
 
   useEffect(() => {
-    if (!process.env.NEXT_PUBLIC_POSTHOG_KEY) return;
-    posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY, {
-      api_host:
-        process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
+    if (!env.NEXT_PUBLIC_POSTHOG_KEY) return;
+    posthog.init(env.NEXT_PUBLIC_POSTHOG_KEY, {
+      api_host: env.NEXT_PUBLIC_POSTHOG_HOST,
       person_profiles: "identified_only",
       capture_pageview: false,
     });
