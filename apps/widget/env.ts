@@ -21,6 +21,9 @@ export const env = createEnv({
     EXA_API_KEY: z.string().min(1),
     LLM_MODEL: z.enum(["openai", "groq"]).default("openai"),
     BLOB_READ_WRITE_TOKEN: z.string().min(1).optional(),
+    LANGFUSE_PUBLIC_KEY: z.string().min(1).optional(),
+    LANGFUSE_SECRET_KEY: z.string().min(1).optional(),
+    LANGFUSE_BASE_URL: z.url().optional(),
   },
   client: {
     ...web,
