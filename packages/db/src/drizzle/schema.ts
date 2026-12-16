@@ -6,8 +6,14 @@ import {
   pgEnum,
   varchar,
   json,
+  jsonb,
   index,
+  vector,
 } from "drizzle-orm/pg-core";
+
+// Must match the output dimension of the embedding model in
+// packages/rpc/src/lib/embeddings.ts
+export const EMBEDDING_DIMENSIONS = 1024;
 
 export const sourceType = pgEnum("source_type", [
   "website",
@@ -85,6 +91,34 @@ export const source = pgTable("source", {
 });
 
 export type Source = typeof source.$inferSelect;
+
+export const embedding = pgTable(
+  "embedding",
+  {
+    id: text("id").primaryKey(),
+    sourceName: text("source_name").notNull(),
+    content: text("content").notNull(),
+    metadata: jsonb("metadata")
+      .$type<Record<string, unknown>>()
+      .default({})
+      .notNull(),
+    embedding: vector("embedding", {
+      dimensions: EMBEDDING_DIMENSIONS,
+    }).notNull(),
+    createdAt: timestamp("created_at")
+      .$defaultFn(() => /* @__PURE__ */ new Date())
+      .notNull(),
+  },
+  (table) => [
+    index("embedding_source_name_idx").on(table.sourceName),
+    index("embedding_vector_idx").using(
+      "hnsw",
+      table.embedding.op("vector_cosine_ops")
+    ),
+  ]
+);
+
+export type Embedding = typeof embedding.$inferSelect;
 
 export const session = pgTable(
   "session",
